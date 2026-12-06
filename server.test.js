@@ -47,3 +47,9 @@ test("POST /api/sum с неверными данными возвращает 40
   });
   assert.strictEqual(res.status, 400);
 });
+
+test("GET /api/status содержит message", async () => {
+  const res = await fetch(base + "/api/status");
+  const data = await res.json();
+  assert.strictEqual(data.message, "Сервер работает");
+});
